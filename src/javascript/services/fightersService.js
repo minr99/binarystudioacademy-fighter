@@ -13,8 +13,15 @@ class FighterService {
     }
 
     async getFighterDetails(id) {
-        // todo: implement this method
-        // endpoint - `details/fighter/${id}.json`;
+        const endpoint = `details/fighter/${id}.json`;
+
+        try {
+            const response = await callApi(endpoint);
+
+            return response;
+        } catch (error) {
+            throw error;
+        }
     }
 }
 

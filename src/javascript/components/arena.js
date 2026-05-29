@@ -1,5 +1,7 @@
 import createElement from '../helpers/domHelper';
 import { createFighterImage } from './fighterPreview';
+import { fight } from './fight';
+import showWinnerModal from './modal/winner';
 
 function createFighter(fighter, position) {
     const imgElement = createFighterImage(fighter);
@@ -54,6 +56,20 @@ function createArena(selectedFighters) {
     const arena = createElement({ tagName: 'div', className: 'arena___root' });
     const healthIndicators = createHealthIndicators(...selectedFighters);
     const fighters = createFighters(...selectedFighters);
+    const controlsGuide = createElement({
+    tagName: 'div'
+    });
+
+    controlsGuide.style.color = 'white';
+    controlsGuide.style.textAlign = 'center';
+    controlsGuide.style.padding = '10px';
+    controlsGuide.style.fontSize = '18px';
+    controlsGuide.style.fontWeight = 'bold';
+
+    controlsGuide.innerText =
+        'Player 1: A = Attack | D = Block | Q+W+E = Critical     ||     Player 2: J = Attack | L = Block | U+I+O = Critical';
+
+    arena.append(controlsGuide);
 
     arena.append(healthIndicators, fighters);
     return arena;
@@ -66,7 +82,7 @@ export default function renderArena(selectedFighters) {
     root.innerHTML = '';
     root.append(arena);
 
-    // todo:
-    // - start the fight
-    // - when fight is finished show winner
+    fight(selectedFighters[0], selectedFighters[1]).then(winner => {
+        showWinnerModal(winner);
+    });
 }
